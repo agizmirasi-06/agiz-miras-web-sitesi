@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ağız Mirası | Estetik Dijital Arşiv</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #080c10;
+            --accent-gold: #c5a059;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(197, 160, 89, 0.3);
+            --text-light: #f1f1f1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(197, 160, 89, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(197, 160, 89, 0.05) 0%, transparent 40%);
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/topography.png');
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        nav {
+            position: fixed;
+            left: 0; top: 0;
+            height: 100vh;
+            width: 80px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(25px);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            z-index: 1000;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        nav:hover { width: 350px; }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            width: 330px;
+            padding: 15px 25px;
+            border-radius: 0 50px 50px 0;
+            transition: 0.3s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            min-width: 35px;
+            color: var(--accent-gold);
+            transition: 0.3s;
+        }
+
+        .nav-item span {
+            opacity: 0;
+            margin-left: 15px;
+            transition: 0.3s;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        nav:hover .nav-item span { opacity: 1; }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(197, 160, 89, 0.15);
+            color: var(--accent-gold);
+        }
+
+        main {
+            margin-left: 80px;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .view {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: none;
+            padding: 40px;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.7s ease;
+        }
+
+        .view.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-box { text-align: center; max-width: 1000px; }
+        
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .sub-title {
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #888;
+            margin-top: 15px;
+            margin-bottom: 50px;
+        }
+
+        .magic-key {
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            padding: 18px 45px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: 0.4s;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .magic-key:hover {
+            background: var(--accent-gold);
+            color: #000;
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(197, 160, 89, 0.3);
+        }
+
+        .problem-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 45px;
+            border-radius: 30px;
+            max-width: 900px;
+        }
+
+        .problem-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+
+        .problem-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            color: #ccc;
+            text-align: justify;
+        }
+
+        .frame-wrapper {
+            width: 95%;
+            height: 85vh;
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        iframe { width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+    <nav id="sidebar">
+        <button onclick="changeView('home')" id="nav-home" class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>GİRİŞ</span>
+        </button>
+        <button onclick="changeView('problem')" id="nav-problem" class="nav-item">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>PROBLEM DURUMU</span>
+        </button>
+        <button onclick="changeView('db')" id="nav-db" class="nav-item">
+            <i class="fa-solid fa-table"></i>
+            <span>Ağız Mirası Ankara Veri Tabanı</span>
+        </button>
+        <button onclick="changeView('map')" id="nav-map" class="nav-item">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Ağız Mirası Etkileşimli Haritası</span>
+        </button>
+        <button onclick="changeView('field')" id="nav-field" class="nav-item">
+            <i class="fa-solid fa-clipboard-question"></i>
+            <span>Saha Sesleri: Dijital Derleme</span>
+        </button>
+        <button onclick="changeView('analysis')" id="nav-analysis" class="nav-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dijital Saha Çalışmaları Veri Analizi</span>
+        </button>
+        <button onclick="changeView('game')" id="nav-game" class="nav-item">
+            <i class="fa-solid fa-puzzle-piece"></i>
+            <span>Ağız Mirası Kelime Oyunu</span>
+        </button>
+    </nav>
+
+    <main>
+        <div id="home" class="view active">
+            <div class="hero-box">
+                <p class="quote">"Bir dilin ağzı, o toprağın en samimi hafızasıdır."</p>
+                <h1 class="main-title">Ağız Mirası</h1>
+                <p class="sub-title">Ankara Ağızları Mirasının Dijital Belgelenmesi</p>
+                <button class="magic-key" onclick="changeView('problem')">KEŞFEDELİM</button>
+            </div>
+        </div>
+
+        <div id="problem" class="view">
+            <div class="problem-card">
+                <h2>Problem Durumu</h2>
+                <p>Ankara ağızlarının tarihsel, kültürel ve dilbilimsel önemine rağmen günümüzde hızlı kentleşme, göç, iletişim teknolojileri ve kabul görmüş dil biçimi baskısı nedeniyle giderek kaybolma tehlikesiyle karşı karşıya olması ciddi bir tehdit olarak görülmüştür.[cite: 1, 3]</p>
+                <p>Türkiye’de ağız araştırmalarının hâlâ yöntemsel eksiklikler taşıması, dijital arşivleme, etkileşimli haritalama ve çevrim içi erişilebilirlik gibi modern yöntemlerin yeterince kullanılmaması da önemli bir sorun olarak ortaya konmaktadır.[cite: 1, 3]</p>
+                <p>UNESCO’nun dünyadaki dillerin yok olma riskiyle ilgili uyarıları ve yerel dillerin dijital olarak belgelenmesi gerektiğine ilişkin küresel çağrı, projeyi gerekli kılan başka bir etkendir.[cite: 1, 3]</p>
+                <p style="color: var(--accent-gold); font-weight: 600;">Ankara ağızlarını kaybolmadan önce bilimsel olarak belgelemek, dijital ortama aktarmak ve geniş kitlelere erişilebilir hâle getirerek kültürel sürdürülebilirliğe katkı sağlamak.[cite: 1, 3]</p>
+            </div>
+        </div>
+
+        <div id="db" class="view">
+            <div class="frame-wrapper">
+                <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRrhgRL6twcVn6xFzkrF-k35rMldpOjBISCHlfLFrkl3qzRHICsqZw2hdR9beBQGXG0_4fvFKEHMs0C/pubhtml"></iframe>
+            </div>
+        </div>
+
+        <div id="map" class="view">
+            <div class="frame-wrapper">
+                <iframe src="https://umap.openstreetmap.fr/et/map/agz-miras-haritas_1325017#15/39.960512/32.861781"></iframe>
+            </div>
+        </div>
+
+        <div id="field" class="view">
+            <div class="frame-wrapper">
+                <iframe src="https://forms.gle/dhmAtxpnYw2649Gf6"></iframe>
+            </div>
+        </div>
+
+        <div id="analysis" class="view">
+            <div class="frame-wrapper">
+                <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTDQ2Jo8kN1WYGPUdk6pAEu2J8hTjemazze3d77d5oEb0GXLh0CmB_4ixduunl4Vv5_JHuA792zwodu/pubhtml"></iframe>
+            </div>
+        </div>
+
+        <div id="game" class="view">
+            <div class="frame-wrapper">
+                <iframe src="https://koyuncuzehra415.github.io/a-zmiras-kelimeoyunum/"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function changeView(viewId) {
+            const allViews = document.querySelectorAll('.view');
+            allViews.forEach(v => {
+                v.classList.remove('active');
+                v.style.display = 'none';
+            });
+
+            const targetView = document.getElementById(viewId);
+            if (targetView) {
+                targetView.style.display = 'flex';
+                setTimeout(() => { targetView.classList.add('active'); }, 10);
+            }
+
+            const allNavItems = document.querySelectorAll('.nav-item');
+            allNavItems.forEach(item => item.classList.remove('active'));
+            const activeNav = document.getElementById('nav-' + viewId);
+            if (activeNav) activeNav.classList.add('active');
+        }
+    </script>
+</body>
+</html>
